@@ -1,0 +1,55 @@
+/* ==========================================================================
+   CarbonStack - Clean Print Stylesheet for Dashboard & Reports
+   ========================================================================== */
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #1E293B !important;
+    font-size: 11pt;
+  }
+
+  .cs-sidebar,
+  .cs-sidebar-backdrop,
+  .cs-topbar,
+  .cs-scroll-top,
+  .cs-toast-container,
+  .cs-filter-group,
+  .btn-cs-primary,
+  .btn-cs-outline,
+  .btn-cs-danger {
+    display: none !important;
+  }
+
+  .cs-main-shell {
+    margin-left: 0 !important;
+  }
+
+  .cs-content {
+    padding: 0 !important;
+  }
+
+  .cs-card,
+  .cs-kpi-card,
+  .cs-report-card {
+    box-shadow: none !important;
+    border: 1px solid #CBD5E1 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cs-demo-banner {
+    background: #FEF3C7 !important;
+    border-color: #D97706 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  a[href]::after {
+    content: "";
+  }
+}
