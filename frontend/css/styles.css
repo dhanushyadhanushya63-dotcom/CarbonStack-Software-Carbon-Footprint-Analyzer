@@ -1084,3 +1084,24 @@ a:hover {
   .cs-chip-bottom { bottom: 2%; left: 2%; }
   .cs-about-card { padding: 24px 18px; }
 }
+
+/* Accessibility: Skip to Main Content Link */
+.cs-skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 3000;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: var(--cs-navy);
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: var(--cs-shadow-lg);
+  transition: top 0.2s ease;
+}
+
+.cs-skip-link:focus {
+  top: 16px;
+  color: #FFFFFF;
+  outline: 3px solid var(--cs-bright-green);
+}
