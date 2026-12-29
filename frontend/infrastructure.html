@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infrastructure Monitoring – CarbonStack</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="cs-app-body" data-app-page="infrastructure">
+
+  <div id="csSidebarMount"></div>
+
+  <div class="cs-main-shell">
+    <div id="csTopbarMount"></div>
+
+    <main class="cs-content">
+      <div class="cs-demo-banner mb-4">
+        <i data-lucide="database" class="flex-shrink-0 text-warning" style="width:18px;height:18px;"></i>
+        <div><strong>Local Demo Storage:</strong> Add, edit, or delete infrastructure records below. Energy & CO₂e estimates recalculate live and persist in your browser until connected to Spring Boot + MySQL.</div>
+      </div>
+
+      <div class="cs-page-header">
+        <div>
+          <h1 class="fw-bold mb-1" style="font-size:1.7rem;">Infrastructure Usage Records</h1>
+          <p class="text-muted small mb-0">Track services, environments, compute, memory, storage, runtime, and network usage.</p>
+        </div>
+        <button type="button" class="btn-cs-primary btn-cs-sm" id="addInfraBtn">
+          <i data-lucide="plus" style="width:16px;height:16px;"></i> Add Infrastructure Record
+        </button>
+      </div>
+
+      <!-- Mini Totals -->
+      <div class="row g-3 mb-4">
+        <div class="col-sm-4">
+          <div class="cs-card py-3 d-flex align-items-center justify-content-between">
+            <div><div class="small text-muted">Filtered Records</div><div class="h4 fw-bold text-navy mb-0" id="infraCount">0</div></div>
+            <div class="cs-kpi-icon cs-icon-navy"><i data-lucide="layers" style="width:20px;height:20px;"></i></div>
+          </div>
+        </div>
+        <div class="col-sm-4">
+          <div class="cs-card py-3 d-flex align-items-center justify-content-between">
+            <div><div class="small text-muted">Estimated Total Energy</div><div class="h4 fw-bold text-navy mb-0" id="infraEnergy">0 kWh</div></div>
+            <div class="cs-kpi-icon cs-icon-cyan"><i data-lucide="zap" style="width:20px;height:20px;"></i></div>
+          </div>
+        </div>
+        <div class="col-sm-4">
+          <div class="cs-card py-3 d-flex align-items-center justify-content-between">
+            <div><div class="small text-muted">Estimated Total CO₂e</div><div class="h4 fw-bold text-emerald-dark mb-0" id="infraEmissions">0 kg</div></div>
+            <div class="cs-kpi-icon cs-icon-emerald"><i data-lucide="leaf" style="width:20px;height:20px;"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toolbar & Table -->
+      <div class="cs-card p-0 overflow-hidden">
+        <div class="p-3 border-bottom d-flex flex-wrap gap-2 justify-content-between align-items-center">
+          <div class="cs-input-group" style="min-width:240px;flex:1;max-width:380px;">
+            <span class="cs-input-icon"><i data-lucide="search" style="width:16px;height:16px;"></i></span>
+            <input type="search" id="infraSearch" class="form-control cs-input cs-input-with-icon py-2" placeholder="Search service, ID, or region...">
+          </div>
+          <select id="infraEnvFilter" class="form-select cs-input py-2" style="width:auto;min-width:170px;">
+            <option value="All">All Environments</option>
+            <option value="Production">Production</option>
+            <option value="Staging">Staging</option>
+            <option value="Development">Development</option>
+          </select>
+        </div>
+
+        <div class="cs-table-wrap">
+          <table class="cs-table">
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>Environment</th>
+                <th>Region / Factor</th>
+                <th>CPU / RAM</th>
+                <th>Storage / Net</th>
+                <th>Runtime</th>
+                <th>Est. Energy</th>
+                <th>Est. CO₂e</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="infraTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="infraEmptyState" class="p-4 d-none">
+          <div class="cs-empty-state">
+            <div class="cs-empty-icon"><i data-lucide="server-off" style="width:28px;height:28px;"></i></div>
+            <h6 class="fw-bold">No infrastructure records found</h6>
+            <p class="text-muted small mb-3">Try clearing your search filter or add a new service usage record.</p>
+            <button type="button" class="btn-cs-primary btn-cs-sm" id="emptyAddInfraBtn">Add First Record</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="cs-app-footer d-flex flex-wrap justify-content-between gap-2">
+      <span>CarbonStack – Infrastructure Usage Tracking</span>
+      <span>REST API Endpoint: <code>/api/v1/infrastructure</code></span>
+    </footer>
+  </div>
+
+  <!-- Add / Edit Record Modal -->
+  <div class="modal fade" id="infraModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content cs-modal cs-modal-animated">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="infraModalTitle">Add Infrastructure Record</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="infraRecordForm">
+          <div class="modal-body">
+            <input type="hidden" id="recId">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="recService" class="cs-form-label">Service Name *</label>
+                <input type="text" id="recService" class="form-control cs-input" placeholder="e.g. payment-api-prod" required>
+              </div>
+              <div class="col-md-3">
+                <label for="recEnv" class="cs-form-label">Environment</label>
+                <select id="recEnv" class="form-select cs-input">
+                  <option value="Production">Production</option>
+                  <option value="Staging">Staging</option>
+                  <option value="Development">Development</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label for="recDate" class="cs-form-label">Date</label>
+                <input type="date" id="recDate" class="form-control cs-input" required>
+              </div>
+              <div class="col-12">
+                <label for="recRegion" class="cs-form-label">Cloud Region (Grid Carbon Intensity)</label>
+                <select id="recRegion" class="form-select cs-input"></select>
+              </div>
+              <div class="col-6 col-md-4">
+                <label for="recCpu" class="cs-form-label">CPU Usage (%)</label>
+                <input type="number" id="recCpu" class="form-control cs-input" min="0" max="100" value="45" required>
+              </div>
+              <div class="col-6 col-md-4">
+                <label for="recMemory" class="cs-form-label">Memory (GB)</label>
+                <input type="number" id="recMemory" class="form-control cs-input" min="0" value="16" required>
+              </div>
+              <div class="col-6 col-md-4">
+                <label for="recStorage" class="cs-form-label">Storage (GB)</label>
+                <input type="number" id="recStorage" class="form-control cs-input" min="0" value="250" required>
+              </div>
+              <div class="col-6 col-md-6">
+                <label for="recRuntime" class="cs-form-label">Runtime (Hours)</label>
+                <input type="number" id="recRuntime" class="form-control cs-input" min="0" value="720" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="recNetwork" class="cs-form-label">Network Transfer (GB)</label>
+                <input type="number" id="recNetwork" class="form-control cs-input" min="0" value="200" required>
+              </div>
+            </div>
+
+            <!-- Live Estimation Preview -->
+            <div class="cs-delta-box mt-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+              <div>
+                <div class="small text-muted fw-semibold">Live Calculated Estimate</div>
+                <div class="text-muted" style="font-size:0.75rem;">Uses baseline TDP 120W, RAM 0.375 W/GB, PUE 1.28</div>
+              </div>
+              <div class="d-flex gap-4">
+                <div><div class="small text-muted">Energy</div><div class="fw-bold font-mono text-navy" id="previewEnergy">0 kWh</div></div>
+                <div><div class="small text-muted">Emissions</div><div class="fw-bold font-mono text-emerald-dark" id="previewEmissions">0 kg CO₂e</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-cs-outline btn-cs-sm" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn-cs-primary btn-cs-sm">Save Record</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

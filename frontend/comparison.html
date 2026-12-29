@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impact Comparison – CarbonStack</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="cs-app-body" data-app-page="comparison">
+
+  <div id="csSidebarMount"></div>
+
+  <div class="cs-main-shell">
+    <div id="csTopbarMount"></div>
+
+    <main class="cs-content">
+      <div class="cs-page-header">
+        <div>
+          <h1 class="fw-bold mb-1" style="font-size:1.7rem;">Environmental Impact Comparison</h1>
+          <p class="text-muted small mb-0">Compare services, environments, and cloud regions using consistent units and emission factors.</p>
+        </div>
+        <span class="cs-badge cs-badge-demo">Demo Estimates</span>
+      </div>
+
+      <!-- Service Selector Bar -->
+      <div class="cs-card mb-4">
+        <div class="row g-3 align-items-end">
+          <div class="col-md-5">
+            <label for="compareServiceA" class="cs-form-label">Service A (Baseline)</label>
+            <select id="compareServiceA" class="form-select cs-input"></select>
+          </div>
+          <div class="col-md-2 text-center d-none d-md-flex align-items-center justify-content-center pb-2">
+            <span class="cs-badge cs-badge-navy px-3 py-2">VS</span>
+          </div>
+          <div class="col-md-5">
+            <label for="compareServiceB" class="cs-form-label">Service B (Comparison)</label>
+            <select id="compareServiceB" class="form-select cs-input"></select>
+          </div>
+        </div>
+
+        <div class="cs-delta-box mt-4 d-flex align-items-center gap-3">
+          <div class="cs-kpi-icon cs-icon-emerald flex-shrink-0"><i data-lucide="scale" style="width:20px;height:20px;"></i></div>
+          <div class="small text-navy" id="cmpDeltaSummary">Select two services to compare their estimated environmental impact.</div>
+        </div>
+      </div>
+
+      <!-- Side by Side Cards -->
+      <div class="row g-4 mb-4">
+        <div class="col-md-6">
+          <div class="cs-card h-100 border-top border-4" style="border-top-color:#102A43 !important;">
+            <div class="small text-uppercase fw-bold text-muted mb-1">Service A</div>
+            <h4 class="fw-bold text-navy mb-1" id="cmpNameA">—</h4>
+            <div class="small text-muted font-mono mb-3" id="cmpMetaA">—</div>
+            <div class="row g-3">
+              <div class="col-6">
+                <div class="p-3 rounded-3 bg-light">
+                  <div class="small text-muted">Est. Energy</div>
+                  <div class="h5 fw-bold font-mono text-navy mb-0" id="cmpEnergyA">0 kWh</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-3 rounded-3 bg-light">
+                  <div class="small text-muted">Est. CO₂e</div>
+                  <div class="h5 fw-bold font-mono text-navy mb-0" id="cmpCo2A">0 kg</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="cs-card h-100 border-top border-4" style="border-top-color:#10B981 !important;">
+            <div class="small text-uppercase fw-bold text-emerald-dark mb-1">Service B</div>
+            <h4 class="fw-bold text-navy mb-1" id="cmpNameB">—</h4>
+            <div class="small text-muted font-mono mb-3" id="cmpMetaB">—</div>
+            <div class="row g-3">
+              <div class="col-6">
+                <div class="p-3 rounded-3" style="background:#F0FDF4;">
+                  <div class="small text-muted">Est. Energy</div>
+                  <div class="h5 fw-bold font-mono text-navy mb-0" id="cmpEnergyB">0 kWh</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-3 rounded-3" style="background:#F0FDF4;">
+                  <div class="small text-muted">Est. CO₂e</div>
+                  <div class="h5 fw-bold font-mono text-emerald-dark mb-0" id="cmpCo2B">0 kg</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="row g-4 mb-4">
+        <div class="col-lg-8">
+          <div class="cs-card h-100">
+            <h5 class="fw-bold mb-1">Metric-by-Metric Comparison</h5>
+            <p class="small text-muted mb-3">Consistent side-by-side comparison across energy, emissions, CPU & network</p>
+            <div class="cs-chart-wrap">
+              <canvas id="comparisonBarChart"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="cs-card h-100">
+            <h5 class="fw-bold mb-1">Emissions by Environment</h5>
+            <p class="small text-muted mb-3">Share across Production, Staging & Dev</p>
+            <div class="cs-chart-wrap">
+              <canvas id="envComparisonChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Green Region Migration Simulator -->
+      <div class="cs-card">
+        <div class="row g-3 align-items-center">
+          <div class="col-lg-5">
+            <h5 class="fw-bold mb-1"><i data-lucide="globe" class="text-emerald me-1" style="width:20px;height:20px;"></i> Green Region Migration Simulator</h5>
+            <p class="small text-muted mb-0">Estimate what happens if <strong>Service A</strong> moves to a different cloud grid.</p>
+          </div>
+          <div class="col-lg-3">
+            <select id="simTargetRegion" class="form-select cs-input"></select>
+          </div>
+          <div class="col-lg-4">
+            <div class="p-3 rounded-4 bg-light border small" id="simSavingsOutput">—</div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="cs-app-footer d-flex flex-wrap justify-content-between gap-2">
+      <span>CarbonStack – Environmental Impact Comparison</span>
+      <span>REST API Endpoint: <code>/api/v1/comparison</code></span>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

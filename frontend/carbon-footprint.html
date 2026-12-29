@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carbon Footprint Calculator – CarbonStack</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="cs-app-body" data-app-page="carbon">
+
+  <div id="csSidebarMount"></div>
+
+  <div class="cs-main-shell">
+    <div id="csTopbarMount"></div>
+
+    <main class="cs-content">
+      <div class="cs-page-header">
+        <div>
+          <h1 class="fw-bold mb-1" style="font-size:1.7rem;">Carbon Footprint Estimator</h1>
+          <p class="text-muted small mb-0">Calculate estimated kWh and CO₂e emissions transparently using configurable infrastructure inputs.</p>
+        </div>
+        <span class="cs-badge cs-badge-demo"><i data-lucide="info" style="width:13px;height:13px;"></i> Estimates Only</span>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <!-- Interactive Calculator Inputs -->
+        <div class="col-lg-6">
+          <div class="cs-card h-100">
+            <h5 class="fw-bold mb-3">Workload Configuration</h5>
+            <div class="row g-3">
+              <div class="col-md-7">
+                <label for="calcServiceName" class="cs-form-label">Service / Workload Name</label>
+                <input type="text" id="calcServiceName" class="form-control cs-input" value="orders-api-service">
+              </div>
+              <div class="col-md-5">
+                <label for="calcEnv" class="cs-form-label">Environment</label>
+                <select id="calcEnv" class="form-select cs-input">
+                  <option value="Production">Production</option>
+                  <option value="Staging">Staging</option>
+                  <option value="Development">Development</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="calcRegion" class="cs-form-label">Cloud Region (Grid Carbon Intensity)</label>
+                <select id="calcRegion" class="form-select cs-input"></select>
+              </div>
+              <div class="col-12">
+                <div class="d-flex justify-content-between">
+                  <label for="calcCpu" class="cs-form-label mb-1">Average CPU Utilization</label>
+                  <span class="font-mono small fw-bold text-emerald-dark" id="calcCpuVal">58%</span>
+                </div>
+                <input type="range" id="calcCpu" class="form-range cs-range" min="0" max="100" value="58">
+              </div>
+              <div class="col-6">
+                <label for="calcMemory" class="cs-form-label">Memory (GB)</label>
+                <input type="number" id="calcMemory" class="form-control cs-input" min="0" value="32">
+              </div>
+              <div class="col-6">
+                <label for="calcStorage" class="cs-form-label">Storage (GB)</label>
+                <input type="number" id="calcStorage" class="form-control cs-input" min="0" value="500">
+              </div>
+              <div class="col-6">
+                <label for="calcRuntime" class="cs-form-label">Runtime (Hours)</label>
+                <input type="number" id="calcRuntime" class="form-control cs-input" min="0" value="720">
+              </div>
+              <div class="col-6">
+                <label for="calcNetwork" class="cs-form-label">Network Transfer (GB)</label>
+                <input type="number" id="calcNetwork" class="form-control cs-input" min="0" value="420">
+              </div>
+              <div class="col-12">
+                <div class="d-flex justify-content-between">
+                  <label for="calcPue" class="cs-form-label mb-1">Data Center PUE Multiplier</label>
+                  <span class="font-mono small fw-bold text-navy" id="calcPueVal">1.28</span>
+                </div>
+                <input type="range" id="calcPue" class="form-range cs-range" min="1.05" max="2.20" step="0.01" value="1.28">
+              </div>
+            </div>
+
+            <button type="button" class="btn-cs-primary w-100 mt-4" id="saveEstimateBtn">
+              <i data-lucide="save" style="width:17px;height:17px;"></i> Save Estimate to Infrastructure Records
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Results Panel -->
+        <div class="col-lg-6">
+          <div class="cs-card h-100 d-flex flex-column">
+            <div class="p-4 rounded-4 text-white mb-4" style="background:var(--cs-grad-navy);">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                <div>
+                  <div class="small text-uppercase fw-bold" style="color:#34D399;letter-spacing:0.06em;">Estimated Footprint</div>
+                  <div class="display-5 fw-bold text-white mt-1 font-mono" id="calcResultEmissions">0 kg CO₂e</div>
+                </div>
+                <span class="cs-badge" style="background:rgba(52,211,153,0.2);color:#34D399;">Live</span>
+              </div>
+              <div class="row g-3 pt-2 border-top border-secondary border-opacity-25">
+                <div class="col-6">
+                  <div class="small" style="color:rgba(203,213,225,0.75);">Estimated Energy</div>
+                  <div class="fw-bold font-mono text-white" id="calcResultEnergy">0 kWh</div>
+                </div>
+                <div class="col-6">
+                  <div class="small" style="color:rgba(203,213,225,0.75);">Grid Intensity Used</div>
+                  <div class="fw-bold font-mono text-white" id="calcGridFactor">338 gCO₂e/kWh</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Relatable Equivalents -->
+            <div class="row g-2 mb-4">
+              <div class="col-4">
+                <div class="p-3 rounded-4 bg-light text-center border h-100">
+                  <i data-lucide="car" class="text-navy mb-1" style="width:20px;height:20px;"></i>
+                  <div class="fw-bold font-mono small text-navy" id="eqCarKm">0 km</div>
+                  <div class="text-muted" style="font-size:0.7rem;">Car driving eq.</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="p-3 rounded-4 bg-light text-center border h-100">
+                  <i data-lucide="smartphone" class="text-emerald mb-1" style="width:20px;height:20px;"></i>
+                  <div class="fw-bold font-mono small text-navy" id="eqPhones">0</div>
+                  <div class="text-muted" style="font-size:0.7rem;">Phone charges</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="p-3 rounded-4 bg-light text-center border h-100">
+                  <i data-lucide="lightbulb" class="text-warning mb-1" style="width:20px;height:20px;"></i>
+                  <div class="fw-bold font-mono small text-navy" id="eqLed">0 hrs</div>
+                  <div class="text-muted" style="font-size:0.7rem;">10W LED bulb</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cs-chart-wrap cs-chart-wrap-sm mt-auto">
+              <canvas id="calcBreakdownChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transparent Emission Factor Reference Table -->
+      <div class="cs-card p-0 overflow-hidden">
+        <div class="px-4 py-3 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div>
+            <h5 class="fw-bold mb-0">Illustrative Grid Carbon-Intensity Factors</h5>
+            <div class="small text-muted">Reference assumptions used in frontend calculations — replaceable with live backend factors.</div>
+          </div>
+          <span class="cs-badge cs-badge-navy">gCO₂e / kWh</span>
+        </div>
+        <div class="cs-table-wrap">
+          <table class="cs-table">
+            <thead>
+              <tr>
+                <th>Cloud Region</th>
+                <th>Emission Factor</th>
+                <th>Illustrative Clean Energy Share</th>
+              </tr>
+            </thead>
+            <tbody id="emissionFactorTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <footer class="cs-app-footer d-flex flex-wrap justify-content-between gap-2">
+      <span>CarbonStack – Transparent Estimation Formula</span>
+      <span>Note: Estimates are not certified carbon-accounting certificates.</span>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

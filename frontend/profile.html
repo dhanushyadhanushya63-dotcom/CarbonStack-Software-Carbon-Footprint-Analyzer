@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile & Settings – CarbonStack</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="cs-app-body" data-app-page="profile">
+
+  <div id="csSidebarMount"></div>
+
+  <div class="cs-main-shell">
+    <div id="csTopbarMount"></div>
+
+    <main class="cs-content">
+      <!-- Profile Hero Banner -->
+      <div class="cs-card mb-4" style="background:var(--cs-grad-navy);color:#FFFFFF;">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <div class="cs-avatar cs-avatar-lg" id="profAvatar">DS</div>
+            <div>
+              <h3 class="text-white fw-bold mb-1" id="profHeaderName">Demo Sustainability Lead</h3>
+              <div class="font-mono small mb-2" style="color:rgba(203,213,225,0.85);" id="profHeaderEmail">sustainability@example.com</div>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="cs-badge" style="background:rgba(52,211,153,0.2);color:#34D399;" id="profHeaderRole">Admin</span>
+                <span class="cs-badge" style="background:rgba(34,211,238,0.18);color:#22D3EE;"><i data-lucide="shield-check" style="width:12px;height:12px;"></i> Demo Preview</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn-cs-ghost-light btn-cs-sm" id="resetDemoDataBtn">
+            <i data-lucide="rotate-ccw" style="width:15px;height:15px;"></i> Reset Demo Data
+          </button>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Profile & Estimation Preferences -->
+        <div class="col-lg-7">
+          <div class="cs-card h-100">
+            <h5 class="fw-bold mb-3">Account & Sustainability Preferences</h5>
+            <form id="profileForm">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="profFullName" class="cs-form-label">Full Name</label>
+                  <input type="text" id="profFullName" class="form-control cs-input" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="profEmail" class="cs-form-label">Email Address</label>
+                  <input type="email" id="profEmail" class="form-control cs-input" required>
+                </div>
+                <div class="col-12">
+                  <label for="profOrg" class="cs-form-label">Company / Organization</label>
+                  <input type="text" id="profOrg" class="form-control cs-input">
+                </div>
+                <div class="col-md-8">
+                  <label for="profDefaultRegion" class="cs-form-label">Default Cloud Region</label>
+                  <select id="profDefaultRegion" class="form-select cs-input"></select>
+                </div>
+                <div class="col-md-4">
+                  <label for="profDefaultPue" class="cs-form-label">Default PUE</label>
+                  <input type="number" step="0.01" min="1.05" max="2.5" id="profDefaultPue" class="form-control cs-input">
+                </div>
+              </div>
+
+              <hr class="my-4">
+              <h6 class="fw-bold text-navy mb-3">Notification Preferences</h6>
+              <div class="form-check form-switch mb-2">
+                <input class="form-check-input" type="checkbox" id="notifHighEmission">
+                <label class="form-check-label small" for="notifHighEmission">Alert when a service exceeds high-emission thresholds</label>
+              </div>
+              <div class="form-check form-switch mb-2">
+                <input class="form-check-input" type="checkbox" id="notifWeeklySummary">
+                <label class="form-check-label small" for="notifWeeklySummary">Weekly sustainability summary digest (via backend email)</label>
+              </div>
+              <div class="form-check form-switch mb-4">
+                <input class="form-check-input" type="checkbox" id="notifReportReady">
+                <label class="form-check-label small" for="notifReportReady">Notify when scheduled reports are ready for download</label>
+              </div>
+
+              <button type="submit" class="btn-cs-primary btn-cs-sm">
+                <i data-lucide="save" style="width:16px;height:16px;"></i> Save Changes
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Security & Backend Integration Panel -->
+        <div class="col-lg-5 d-flex flex-column gap-4">
+          <div class="cs-card">
+            <h5 class="fw-bold mb-3">Change Password</h5>
+            <p class="small text-muted mb-3">Passwords are validated client-side and processed strictly by your Spring Boot backend.</p>
+            <form id="passwordChangeForm">
+              <div class="mb-2">
+                <label for="currPwd" class="cs-form-label">Current Password</label>
+                <input type="password" id="currPwd" class="form-control cs-input" placeholder="••••••••" required>
+              </div>
+              <div class="mb-2">
+                <label for="newPwd" class="cs-form-label">New Password</label>
+                <input type="password" id="newPwd" class="form-control cs-input" placeholder="Min 8 characters" required>
+              </div>
+              <div class="mb-3">
+                <label for="confirmNewPwd" class="cs-form-label">Confirm New Password</label>
+                <input type="password" id="confirmNewPwd" class="form-control cs-input" placeholder="Re-enter new password" required>
+              </div>
+              <button type="submit" class="btn-cs-outline btn-cs-sm w-100">Update Password (Backend)</button>
+            </form>
+          </div>
+
+          <div class="cs-card">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <h6 class="fw-bold mb-0">Backend API Integration</h6>
+              <span class="cs-badge cs-badge-demo">Preview Mode</span>
+            </div>
+            <p class="small text-muted mb-2">Configured REST API base URL for Java Spring Boot + MySQL:</p>
+            <div class="p-2 px-3 rounded-3 bg-light border font-mono small mb-2" id="apiBaseUrlDisplay">http://localhost:8080/api/v1</div>
+            <div class="small text-muted">
+              Flip <code>USE_BACKEND: true</code> in <code>js/api.js</code> when your Spring Boot server is running.
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="cs-app-footer d-flex flex-wrap justify-content-between gap-2">
+      <span>CarbonStack – Profile & Settings</span>
+      <span>Never stores plain-text passwords in browser storage.</span>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

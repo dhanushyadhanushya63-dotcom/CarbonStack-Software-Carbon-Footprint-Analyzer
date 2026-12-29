@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CarbonStack – Software Carbon Footprint Analyzer. Measure estimated energy use, calculate carbon emissions, compare environmental impact and view sustainability analytics.">
+  <title>CarbonStack – Software Carbon Footprint Analyzer</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body class="cs-hero-dark-nav">
+
+  <!-- ===================== NAVIGATION BAR ===================== -->
+  <nav class="navbar navbar-expand-lg fixed-top cs-navbar" aria-label="Main navigation">
+    <div class="container">
+      <a class="cs-brand" href="#home">
+        <span class="cs-brand-mark">
+          <i data-lucide="leaf" style="width:20px;height:20px;"></i>
+        </span>
+        <span>Carbon<span style="color:#10B981;">Stack</span></span>
+      </a>
+      <button class="navbar-toggler cs-navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#csMainNav" aria-controls="csMainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <i data-lucide="menu" style="width:22px;height:22px;"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="csMainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <a href="login.html" class="nav-link fw-semibold px-3">Login</a>
+          <a href="register.html" class="btn-cs-primary btn-cs-sm">
+            Get Started <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <section id="home" class="cs-hero anim-gradient-bg">
+    <div class="cs-hero-mesh"></div>
+    <div class="cs-hero-grid"></div>
+
+    <!-- Animated Floating Leaves -->
+    <div class="cs-floating-leaves" aria-hidden="true">
+      <i data-lucide="leaf" class="cs-leaf cs-leaf-1" style="width:30px;height:30px;"></i>
+      <i data-lucide="sprout" class="cs-leaf cs-leaf-2" style="width:26px;height:26px;"></i>
+      <i data-lucide="leaf" class="cs-leaf cs-leaf-3" style="width:34px;height:34px;"></i>
+      <i data-lucide="leaf" class="cs-leaf cs-leaf-4" style="width:24px;height:24px;"></i>
+      <i data-lucide="wind" class="cs-leaf cs-leaf-5" style="width:28px;height:28px;"></i>
+    </div>
+
+    <div class="container position-relative" style="z-index:2;">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="cs-eyebrow cs-eyebrow-dark">
+            <span class="cs-live-dot"></span>
+            Software Sustainability Platform
+          </div>
+          <h1 class="cs-hero-title">
+            Measure Your <span class="text-gradient">Digital Carbon</span> Footprint
+          </h1>
+          <p class="cs-hero-subtitle">
+            CarbonStack transforms software infrastructure metrics—compute, memory, storage, runtime, and network transfer—into transparent energy estimates, CO₂e insights, and actionable sustainability analytics.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="register.html" class="btn-cs-primary">
+              Get Started <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+            </a>
+            <a href="#features" class="btn-cs-ghost-light">
+              <i data-lucide="sparkles" style="width:18px;height:18px;"></i> Explore Features
+            </a>
+          </div>
+
+          <!-- Animated Counters (Illustrative Metrics) -->
+          <div class="cs-hero-stats">
+            <div>
+              <div class="cs-hero-stat-value" data-counter="12840" data-suffix="+">0</div>
+              <div class="cs-hero-stat-label">Infrastructure Metrics Modeled*</div>
+            </div>
+            <div>
+              <div class="cs-hero-stat-value" data-counter="34.6" data-decimals="1" data-suffix="%">0</div>
+              <div class="cs-hero-stat-label">Avg Reduction Opportunity*</div>
+            </div>
+            <div>
+              <div class="cs-hero-stat-value" data-counter="8" data-suffix=" Regions">0</div>
+              <div class="cs-hero-stat-label">Grid Carbon Intensity Factors</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Green-Tech Hero Illustration -->
+        <div class="col-lg-6">
+          <div class="cs-hero-visual">
+            <!-- Telemetry Chip: Top Left (Stationary) -->
+            <div class="cs-float-chip cs-chip-top">
+              <div class="cs-float-chip-icon" style="background:rgba(16,185,129,0.22);color:#34D399;">
+                <i data-lucide="zap" style="width:18px;height:18px;"></i>
+              </div>
+              <div>
+                <div class="cs-chip-title">Est. Energy Load</div>
+                <div class="cs-chip-value">284.6 <span style="color:#34D399;font-size:0.75rem;">kWh</span></div>
+              </div>
+            </div>
+
+            <!-- Telemetry Chip: Right (Stationary) -->
+            <div class="cs-float-chip cs-chip-right">
+              <div class="cs-float-chip-icon" style="background:rgba(34,211,238,0.2);color:#22D3EE;">
+                <i data-lucide="cloud" style="width:18px;height:18px;"></i>
+              </div>
+              <div>
+                <div class="cs-chip-title">Grid Intensity</div>
+                <div class="cs-chip-value">42 <span style="color:#22D3EE;font-size:0.72rem;">g/kWh</span></div>
+              </div>
+            </div>
+
+            <!-- Telemetry Chip: Bottom Left (Stationary) -->
+            <div class="cs-float-chip cs-chip-bottom">
+              <div class="cs-float-chip-icon" style="background:rgba(52,211,153,0.2);color:#34D399;">
+                <i data-lucide="leaf" style="width:18px;height:18px;"></i>
+              </div>
+              <div>
+                <div class="cs-chip-title">Estimated Impact</div>
+                <div class="cs-chip-value">−28% <span style="color:#34D399;font-size:0.72rem;">CO₂e</span></div>
+              </div>
+            </div>
+
+            <!-- Custom Animated SVG: Rotating Earth, Cloud, Servers & Green Energy Flow -->
+            <svg class="cs-hero-svg" viewBox="0 0 540 440" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated illustration of cloud computing, servers, and green energy flowing around a rotating globe">
+              <defs>
+                <radialGradient id="globeFill" cx="40%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#145369"/>
+                  <stop offset="60%" stop-color="#0E344C"/>
+                  <stop offset="100%" stop-color="#071929"/>
+                </radialGradient>
+                <linearGradient id="ecoFlowGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#34D399"/>
+                  <stop offset="50%" stop-color="#10B981"/>
+                  <stop offset="100%" stop-color="#22D3EE"/>
+                </linearGradient>
+                <linearGradient id="cloudGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1E4B6B"/>
+                  <stop offset="100%" stop-color="#102A43"/>
+                </linearGradient>
+                <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="6" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Outer Ambient Aura -->
+              <circle cx="270" cy="224" r="168" fill="#10B981" fill-opacity="0.06"/>
+              <circle cx="270" cy="224" r="136" fill="#22D3EE" fill-opacity="0.05"/>
+
+              <!-- Rotating Orbital Rings -->
+              <g class="anim-orbit">
+                <circle cx="270" cy="224" r="154" stroke="url(#ecoFlowGrad)" stroke-opacity="0.32" stroke-width="1.5" stroke-dasharray="10 10"/>
+                <circle cx="424" cy="224" r="6" fill="#34D399" filter="url(#softGlow)"/>
+                <circle cx="116" cy="224" r="4.5" fill="#22D3EE" filter="url(#softGlow)"/>
+              </g>
+              <g class="anim-orbit-reverse">
+                <ellipse cx="270" cy="224" rx="176" ry="74" transform="rotate(-18 270 224)" stroke="#34D399" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="6 12"/>
+                <circle cx="270" cy="148" r="5" fill="#22D3EE" filter="url(#softGlow)"/>
+              </g>
+
+              <!-- Central Earth / Globe -->
+              <circle cx="270" cy="224" r="98" fill="url(#globeFill)" stroke="url(#ecoFlowGrad)" stroke-width="2.4"/>
+              <g class="anim-globe-meridian" opacity="0.35">
+                <ellipse cx="270" cy="224" rx="46" ry="96" stroke="#34D399" stroke-width="1.2"/>
+                <ellipse cx="270" cy="224" rx="76" ry="96" stroke="#22D3EE" stroke-width="1"/>
+                <line x1="174" y1="224" x2="366" y2="224" stroke="#34D399" stroke-width="1"/>
+                <line x1="184" y1="182" x2="356" y2="182" stroke="#22D3EE" stroke-width="0.9"/>
+                <line x1="184" y1="266" x2="356" y2="266" stroke="#22D3EE" stroke-width="0.9"/>
+              </g>
+
+              <!-- Leaf Emblem at Center of Globe -->
+              <path d="M244 248C244 214 264 194 298 194C298 228 278 248 244 248Z" fill="url(#ecoFlowGrad)" fill-opacity="0.92"/>
+              <path d="M242 252C255 236 270 222 287 210" stroke="#071929" stroke-width="3.6" stroke-linecap="round"/>
+
+              <!-- Energy Flow Connectors -->
+              <path d="M126 150 C 175 150, 185 186, 206 198" stroke="url(#ecoFlowGrad)" stroke-width="2.5" stroke-linecap="round" class="anim-energy-line"/>
+              <path d="M406 132 C 360 132, 344 166, 330 184" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round" class="anim-energy-line-slow"/>
+              <path d="M412 316 C 362 316, 348 278, 328 264" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" class="anim-energy-line"/>
+              <path d="M132 308 C 176 308, 192 280, 212 266" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round" class="anim-energy-line-slow"/>
+
+              <!-- Top-Right Cloud Node (Fixed Position) -->
+              <g transform="translate(382, 86)">
+                <rect x="0" y="0" width="96" height="62" rx="16" fill="url(#cloudGrad)" stroke="#22D3EE" stroke-opacity="0.55" stroke-width="1.6"/>
+                <path d="M30 40H67C72.5 40 77 35.8 77 30.5C77 25.5 73.2 21.4 68.3 21C66.8 15.2 61.5 11 55.2 11C49 11 43.7 15.1 42.1 20.8C41.4 20.6 40.7 20.5 40 20.5C34.5 20.5 30 24.9 30 30.3C26.5 31 24 34 24 37.5C24 39 26.8 40 30 40Z" fill="#22D3EE" fill-opacity="0.88"/>
+                <circle cx="48" cy="48" r="2.8" fill="#34D399" class="anim-pulse-led"/>
+              </g>
+
+              <!-- Bottom-Right Green Server Rack (Fixed Position) -->
+              <g transform="translate(390, 272)">
+                <rect x="0" y="0" width="92" height="84" rx="14" fill="#102A43" stroke="#34D399" stroke-opacity="0.65" stroke-width="1.6"/>
+                <rect x="12" y="13" width="68" height="16" rx="4" fill="#1B3B5A"/>
+                <rect x="12" y="34" width="68" height="16" rx="4" fill="#1B3B5A"/>
+                <rect x="12" y="55" width="68" height="16" rx="4" fill="#1B3B5A"/>
+                <circle cx="22" cy="21" r="3" fill="#34D399" class="anim-pulse-led"/>
+                <circle cx="22" cy="42" r="3" fill="#22D3EE" class="anim-pulse-led-2"/>
+                <circle cx="22" cy="63" r="3" fill="#34D399" class="anim-pulse-led"/>
+                <rect x="34" y="19" width="36" height="4" rx="2" fill="#34D399" fill-opacity="0.5"/>
+                <rect x="34" y="40" width="28" height="4" rx="2" fill="#22D3EE" fill-opacity="0.5"/>
+                <rect x="34" y="61" width="32" height="4" rx="2" fill="#34D399" fill-opacity="0.45"/>
+              </g>
+
+              <!-- Left Analytics Card Node (Fixed Position) -->
+              <g transform="translate(50, 274)">
+                <rect x="0" y="0" width="96" height="72" rx="14" fill="#102A43" stroke="#10B981" stroke-opacity="0.55" stroke-width="1.6"/>
+                <rect x="16" y="42" width="10" height="18" rx="3" fill="#22D3EE" fill-opacity="0.7"/>
+                <rect x="32" y="30" width="10" height="30" rx="3" fill="#34D399" fill-opacity="0.85"/>
+                <rect x="48" y="36" width="10" height="24" rx="3" fill="#10B981" fill-opacity="0.8"/>
+                <rect x="64" y="20" width="10" height="40" rx="3" fill="#34D399"/>
+                <path d="M16 28 L34 20 L52 24 L74 12" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DISCLAIMER / TRUST STRIP ===================== -->
+  <div class="cs-impact-strip">
+    <div class="container">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+          <span class="fw-bold text-navy small text-uppercase" style="letter-spacing:0.06em;">Built for Modern Teams:</span>
+          <span class="cs-badge cs-badge-emerald"><i data-lucide="cpu" style="width:13px;height:13px;"></i> Cloud & On-Prem</span>
+          <span class="cs-badge cs-badge-cyan"><i data-lucide="bar-chart-3" style="width:13px;height:13px;"></i> Transparent Factors</span>
+          <span class="cs-badge cs-badge-navy"><i data-lucide="shield-check" style="width:13px;height:13px;"></i> Spring Boot Ready</span>
+        </div>
+        <div class="cs-disclaimer-pill">
+          <i data-lucide="info" class="text-emerald" style="width:16px;height:16px;"></i>
+          <span>*Results shown are illustrative estimates, not certified carbon accounting.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== FEATURES SECTION ===================== -->
+  <section id="features" class="cs-section">
+    <div class="container">
+      <div class="text-center mx-auto mb-5 reveal" style="max-width:680px;">
+        <div class="cs-eyebrow"><i data-lucide="layers" style="width:14px;height:14px;"></i> Core Capabilities</div>
+        <h2 class="cs-section-title">Everything You Need to Track <span class="text-gradient-dark">Software Sustainability</span></h2>
+        <p class="cs-section-subtitle mx-auto">From capturing infrastructure records to exporting stakeholder-ready reports, CarbonStack unifies sustainability visibility in one clean workspace.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 reveal reveal-delay-1">
+          <div class="cs-feature-card">
+            <div class="cs-icon-box cs-icon-emerald"><i data-lucide="server" style="width:26px;height:26px;"></i></div>
+            <h5 class="fw-bold mb-2">Infrastructure Usage Tracking</h5>
+            <p class="text-muted mb-3">Record and organize service names, environments, cloud regions, CPU utilization, memory, storage, runtime hours, and network transfer.</p>
+            <a href="infrastructure.html" class="fw-semibold small d-inline-flex align-items-center gap-1">Explore tracker <i data-lucide="arrow-up-right" style="width:15px;height:15px;"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal reveal-delay-2">
+          <div class="cs-feature-card">
+            <div class="cs-icon-box cs-icon-cyan"><i data-lucide="zap" style="width:26px;height:26px;"></i></div>
+            <h5 class="fw-bold mb-2">Energy Consumption Estimation</h5>
+            <p class="text-muted mb-3">Apply documented power factors and PUE multipliers to translate raw resource utilization into understandable kWh energy estimates.</p>
+            <a href="analytics.html" class="fw-semibold small d-inline-flex align-items-center gap-1">View energy analytics <i data-lucide="arrow-up-right" style="width:15px;height:15px;"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal reveal-delay-3">
+          <div class="cs-feature-card">
+            <div class="cs-icon-box cs-icon-bright"><i data-lucide="leaf" style="width:26px;height:26px;"></i></div>
+            <h5 class="fw-bold mb-2">Carbon Footprint Calculation</h5>
+            <p class="text-muted mb-3">Combine estimated kWh usage with regional grid carbon-intensity factors (gCO₂e/kWh) to compute transparent CO₂e impact and equivalents.</p>
+            <a href="carbon-footprint.html" class="fw-semibold small d-inline-flex align-items-center gap-1">Try estimator <i data-lucide="arrow-up-right" style="width:15px;height:15px;"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal reveal-delay-1">
+          <div class="cs-feature-card">
+            <div class="cs-icon-box cs-icon-navy"><i data-lucide="git-compare-arrows" style="width:26px;height:26px;"></i></div>
+            <h5 class="fw-bold mb-2">Environmental Impact Comparison</h5>
+            <p class="text-muted mb-3">Compare services, environments, or cloud regions side-by-side using consistent units and simulate moving workloads to greener grids.</p>
+            <a href="comparison.html" class="fw-semibold small d-inline-flex align-items-center gap-1">Compare impact <i data-lucide="arrow-up-right" style="width:15px;height:15px;"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal reveal-delay-2">
+          <div class="cs-feature-card">
+            <div class="cs-icon-box cs-icon-emerald"><i data-lucide="layout-dashboard" style="width:26px;height:26px;"></i></div>
+            <h5 class="fw-bold mb-2">Sustainability Analytics Dashboard</h5>
+            <p class="text-muted mb-3">Monitor KPIs, interactive Chart.js emission trends, CPU utilization, date-range filters, and recent activity in a single responsive dashboard.</p>
+            <a href="dashboard.html" class="fw-semibold small d-inline-flex align-items-center gap-1">Open dashboard <i data-lucide="arrow-up-right" style="width:15px;height:15px;"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal reveal-delay-3">
+          <div class="cs-feature-card">
+            <div class="cs-icon-box cs-icon-cyan"><i data-lucide="file-down" style="width:26px;height:26px;"></i></div>
+            <h5 class="fw-bold mb-2">Report Generation and Download</h5>
+            <p class="text-muted mb-3">Generate and download genuine PDF executive summaries, CSV spreadsheets, and JSON sustainability snapshots for team reviews.</p>
+            <a href="reports.html" class="fw-semibold small d-inline-flex align-items-center gap-1">Browse reports <i data-lucide="arrow-up-right" style="width:15px;height:15px;"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HOW IT WORKS SECTION ===================== -->
+  <section id="how-it-works" class="cs-section cs-steps-section">
+    <div class="container">
+      <div class="text-center mx-auto mb-5 reveal" style="max-width:650px;">
+        <div class="cs-eyebrow"><i data-lucide="workflow" style="width:14px;height:14px;"></i> Simple Process</div>
+        <h2 class="cs-section-title">How CarbonStack Works</h2>
+        <p class="cs-section-subtitle mx-auto">Four transparent steps turn scattered infrastructure metrics into clear sustainability decisions.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3 reveal reveal-delay-1 cs-step-connector">
+          <div class="cs-step-card">
+            <span class="cs-step-number">STEP 01</span>
+            <div class="cs-icon-box cs-icon-emerald mb-3" style="width:48px;height:48px;"><i data-lucide="database" style="width:22px;height:22px;"></i></div>
+            <h6 class="fw-bold mb-2">Record Infrastructure Usage</h6>
+            <p class="text-muted small mb-0">Log CPU utilization, memory, storage, runtime hours, cloud region, and network transfer for each service.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 reveal reveal-delay-2 cs-step-connector">
+          <div class="cs-step-card">
+            <span class="cs-step-number">STEP 02</span>
+            <div class="cs-icon-box cs-icon-cyan mb-3" style="width:48px;height:48px;"><i data-lucide="zap" style="width:22px;height:22px;"></i></div>
+            <h6 class="fw-bold mb-2">Calculate Estimated Energy Consumption</h6>
+            <p class="text-muted small mb-0">Apply configurable power draw assumptions and PUE multipliers to estimate electricity consumption in kWh.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 reveal reveal-delay-3 cs-step-connector">
+          <div class="cs-step-card">
+            <span class="cs-step-number">STEP 03</span>
+            <div class="cs-icon-box cs-icon-bright mb-3" style="width:48px;height:48px;"><i data-lucide="cloud-rain" style="width:22px;height:22px;"></i></div>
+            <h6 class="fw-bold mb-2">Calculate Carbon Emissions</h6>
+            <p class="text-muted small mb-0">Multiply estimated energy by regional grid carbon-intensity factors to derive kg CO₂e emissions transparently.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 reveal reveal-delay-4">
+          <div class="cs-step-card">
+            <span class="cs-step-number">STEP 04</span>
+            <div class="cs-icon-box cs-icon-navy mb-3" style="width:48px;height:48px;"><i data-lucide="bar-chart-3" style="width:22px;height:22px;"></i></div>
+            <h6 class="fw-bold mb-2">View Sustainability Dashboard</h6>
+            <p class="text-muted small mb-0">Inspect trends, compare services across regions, prioritize improvements, and export sustainability reports.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT SECTION ===================== -->
+  <section id="about" class="cs-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal reveal-left">
+          <div class="cs-about-card">
+            <img src="assets/images/sustainability-pipeline.svg" alt="CarbonStack estimation pipeline diagram" class="img-fluid rounded-4 mb-4 w-100">
+            <div class="d-flex flex-column gap-3">
+              <div class="cs-about-point">
+                <div class="cs-icon-box cs-icon-emerald mb-0 flex-shrink-0" style="width:42px;height:42px;"><i data-lucide="eye" style="width:20px;height:20px;"></i></div>
+                <div>
+                  <div class="fw-bold text-navy small">Expose Hidden Energy Use</div>
+                  <div class="text-muted small">Move beyond uptime and CPU graphs to see estimated electricity consumption behind every workload.</div>
+                </div>
+              </div>
+              <div class="cs-about-point">
+                <div class="cs-icon-box cs-icon-cyan mb-0 flex-shrink-0" style="width:42px;height:42px;"><i data-lucide="scale" style="width:20px;height:20px;"></i></div>
+                <div>
+                  <div class="fw-bold text-navy small">Compare with Consistent Units</div>
+                  <div class="text-muted small">Standardize comparisons across Production, Staging, Development, and global cloud regions.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 reveal reveal-right">
+          <div class="cs-eyebrow"><i data-lucide="info" style="width:14px;height:14px;"></i> About CarbonStack</div>
+          <h2 class="cs-section-title">Making Software's Environmental Footprint Visible & Actionable</h2>
+          <p class="text-muted mb-4">
+            Software runs on physical infrastructure. Compute, memory, storage, and data transfer consume electricity and contribute to greenhouse gas emissions—yet most engineering teams lack a simple, transparent view of their digital carbon footprint.
+          </p>
+          <p class="text-muted mb-4">
+            <strong>CarbonStack</strong> bridges that gap. Designed with a clean frontend ready to connect to a <strong>Java Spring Boot</strong> REST API and <strong>MySQL</strong> database, it empowers teams to record usage, apply documented estimation factors, track trends, and make greener architecture choices.
+          </p>
+
+          <!-- Architecture Badges -->
+          <div class="p-4 rounded-4 text-white mb-4" style="background:var(--cs-grad-navy);">
+            <div class="small text-uppercase fw-bold mb-3" style="color:#34D399;letter-spacing:0.08em;">Full-Stack Ready Architecture</div>
+            <div class="row g-2">
+              <div class="col-6 col-sm-3"><div class="cs-arch-pill justify-content-center flex-column text-center gap-1"><i data-lucide="layout" style="width:18px;height:18px;color:#34D399;"></i><span class="small fw-semibold">Bootstrap 5</span></div></div>
+              <div class="col-6 col-sm-3"><div class="cs-arch-pill justify-content-center flex-column text-center gap-1"><i data-lucide="plug" style="width:18px;height:18px;color:#22D3EE;"></i><span class="small fw-semibold">REST API</span></div></div>
+              <div class="col-6 col-sm-3"><div class="cs-arch-pill justify-content-center flex-column text-center gap-1"><i data-lucide="coffee" style="width:18px;height:18px;color:#34D399;"></i><span class="small fw-semibold">Spring Boot</span></div></div>
+              <div class="col-6 col-sm-3"><div class="cs-arch-pill justify-content-center flex-column text-center gap-1"><i data-lucide="database" style="width:18px;height:18px;color:#22D3EE;"></i><span class="small fw-semibold">MySQL</span></div></div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-3">
+            <a href="dashboard.html" class="btn-cs-primary">
+              Preview Dashboard <i data-lucide="arrow-right" style="width:17px;height:17px;"></i>
+            </a>
+            <a href="carbon-footprint.html" class="btn-cs-outline">
+              Open Calculator
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CALL TO ACTION SECTION ===================== -->
+  <section class="py-5 mb-4">
+    <div class="container">
+      <div class="cs-cta-box text-center text-white reveal reveal-scale">
+        <div class="position-relative" style="z-index:2;max-width:720px;margin:0 auto;">
+          <div class="cs-eyebrow cs-eyebrow-dark mb-3">
+            <i data-lucide="sparkles" style="width:14px;height:14px;"></i> Measure Responsibly · Improve Continuously
+          </div>
+          <h2 class="text-white fw-bold mb-3" style="font-size:clamp(1.8rem,3.4vw,2.65rem);">
+            Ready to Understand Your Software's Carbon Impact?
+          </h2>
+          <p class="mb-4" style="color:rgba(226,232,240,0.88);font-size:1.05rem;">
+            Create your CarbonStack account to track infrastructure usage, analyze energy trends, compare green cloud regions, and export clear sustainability reports.
+          </p>
+          <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a href="register.html" class="btn-cs-primary">
+              <i data-lucide="leaf" style="width:18px;height:18px;"></i>
+              Start Measuring Your Carbon Footprint
+            </a>
+            <a href="login.html" class="btn-cs-ghost-light">
+              Sign In to Workspace
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="cs-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="cs-brand cs-brand-light mb-3" href="#home">
+            <span class="cs-brand-mark"><i data-lucide="leaf" style="width:20px;height:20px;"></i></span>
+            <span>Carbon<span style="color:#34D399;">Stack</span></span>
+          </a>
+          <p class="small mb-3" style="color:rgba(203,213,225,0.8);max-width:340px;">
+            CarbonStack is a software sustainability platform for recording infrastructure usage, estimating energy consumption, calculating CO₂e impact, and driving greener engineering decisions.
+          </p>
+          <span class="cs-badge cs-badge-demo">Estimates · Demo Preview</span>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h6>Navigation</h6>
+          <ul class="cs-footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h6>Platform</h6>
+          <ul class="cs-footer-links">
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Create Account</a></li>
+            <li><a href="dashboard.html">Sustainability Dashboard</a></li>
+            <li><a href="reports.html">Reports & Downloads</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <h6>Contact (Placeholder)</h6>
+          <ul class="cs-footer-links">
+            <li><a href="mailto:hello@carbonstack.example"><i data-lucide="mail" style="width:15px;height:15px;"></i> hello@carbonstack.example</a></li>
+            <li><span class="d-inline-flex align-items-center gap-2 small" style="color:rgba(203,213,225,0.82);"><i data-lucide="map-pin" style="width:15px;height:15px;"></i> Green Tech Park, Cloud City</span></li>
+            <li><span class="d-inline-flex align-items-center gap-2 small" style="color:rgba(203,213,225,0.82);"><i data-lucide="phone" style="width:15px;height:15px;"></i> +1 (000) 000-0000</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cs-footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>© 2026 CarbonStack – Software Carbon Footprint Analyzer. All rights reserved.</div>
+        <div>Frontend ready for Java Spring Boot & MySQL integration.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top -->
+  <button type="button" class="cs-scroll-top" id="csScrollTop" aria-label="Scroll to top">
+    <i data-lucide="arrow-up" style="width:20px;height:20px;"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

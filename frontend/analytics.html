@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Energy Analytics – CarbonStack</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="cs-app-body" data-app-page="analytics">
+
+  <div id="csSidebarMount"></div>
+
+  <div class="cs-main-shell">
+    <div id="csTopbarMount"></div>
+
+    <main class="cs-content">
+      <div class="cs-page-header">
+        <div>
+          <h1 class="fw-bold mb-1" style="font-size:1.7rem;">Energy Consumption Analytics</h1>
+          <p class="text-muted small mb-0">Inspect estimated electricity draw by resource type, service, and reporting period.</p>
+        </div>
+        <div class="cs-filter-group">
+          <button type="button" class="cs-filter-btn" data-analytics-range="7">7D</button>
+          <button type="button" class="cs-filter-btn active" data-analytics-range="30">30D</button>
+          <button type="button" class="cs-filter-btn" data-analytics-range="90">90D</button>
+          <button type="button" class="cs-filter-btn" data-analytics-range="all">All</button>
+        </div>
+      </div>
+
+      <!-- Analytics KPIs -->
+      <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3">
+          <div class="cs-kpi-card">
+            <div class="cs-kpi-label">Total Est. Energy</div>
+            <div class="cs-kpi-value" id="anTotalKwh">0 kWh</div>
+            <div class="cs-badge cs-badge-demo">Demo Estimate</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="cs-kpi-card">
+            <div class="cs-kpi-label">Compute Share</div>
+            <div class="cs-kpi-value text-emerald-dark" id="anComputeShare">0%</div>
+            <div class="small text-muted">Portion attributed to CPU</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="cs-kpi-card">
+            <div class="cs-kpi-label">Network Transfer Energy</div>
+            <div class="cs-kpi-value" id="anNetworkKwh">0 kWh</div>
+            <div class="small text-muted">0.015 kWh/GB factor</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="cs-kpi-card">
+            <div class="cs-kpi-label">Highest-Draw Service</div>
+            <div class="cs-kpi-value text-truncate" style="font-size:1.25rem;" id="anTopService">—</div>
+            <div class="small text-muted">Top optimization candidate</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="row g-4 mb-4">
+        <div class="col-lg-5">
+          <div class="cs-card h-100">
+            <h5 class="fw-bold mb-1">Breakdown by Resource</h5>
+            <p class="small text-muted mb-3">CPU, Memory, Storage, and Network share (kWh)</p>
+            <div class="cs-chart-wrap">
+              <canvas id="resourceBreakdownChart"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="cs-card h-100">
+            <h5 class="fw-bold mb-1">Top Energy-Consuming Services</h5>
+            <p class="small text-muted mb-3">Estimated kWh per recorded workload</p>
+            <div class="cs-chart-wrap">
+              <canvas id="serviceEnergyBarChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="cs-card h-100">
+            <h5 class="fw-bold mb-1">Energy Efficiency Trend</h5>
+            <p class="small text-muted mb-3">Estimated electricity consumption trend across selected range</p>
+            <div class="cs-chart-wrap">
+              <canvas id="energyEfficiencyTrendChart"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="cs-card h-100">
+            <h5 class="fw-bold mb-3">Optimization Insights</h5>
+            <div class="d-flex flex-column gap-3">
+              <div class="p-3 rounded-4 bg-light border">
+                <div class="fw-bold small text-navy mb-1"><i data-lucide="cpu" class="text-emerald me-1" style="width:15px;height:15px;"></i> Right-Size Idle Compute</div>
+                <p class="small text-muted mb-0">Low-utilization services still incur idle baseline power draw. Consolidate dev/staging nodes where possible.</p>
+              </div>
+              <div class="p-3 rounded-4 bg-light border">
+                <div class="fw-bold small text-navy mb-1"><i data-lucide="hard-drive" class="text-cyan me-1" style="width:15px;height:15px;"></i> Tier Cold Storage</div>
+                <p class="small text-muted mb-0">Archive unused snapshots and compress logs to reduce active storage footprint and network egress.</p>
+              </div>
+              <div class="p-3 rounded-4" style="background:#F0FDF4;border:1px solid rgba(16,185,129,0.22);">
+                <div class="fw-bold small text-navy mb-1">Transparency Note</div>
+                <p class="small text-muted mb-0">Assumptions: TDP 120W · RAM 0.375 W/GB · Storage 1.2 W/TB · Network 0.015 kWh/GB · PUE 1.28.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="cs-app-footer d-flex flex-wrap justify-content-between gap-2">
+      <span>CarbonStack – Energy Analytics · Estimated Data</span>
+      <span>REST API Endpoint: <code>/api/v1/analytics/energy</code></span>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

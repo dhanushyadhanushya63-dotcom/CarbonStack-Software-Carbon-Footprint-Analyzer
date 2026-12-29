@@ -1,0 +1,293 @@
+/* ==========================================================================
+   CarbonStack - Sustainability & UI Animations
+   Smooth, purposeful animations with prefers-reduced-motion support.
+   ========================================================================== */
+
+/* Animated Gradient Background */
+@keyframes csGradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.anim-gradient-bg {
+  background-size: 220% 220%;
+  animation: csGradientShift 14s ease infinite;
+}
+
+/* Floating Leaves */
+@keyframes csLeafDrift1 {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0.25; }
+  25% { transform: translate3d(24px, -28px, 0) rotate(18deg); opacity: 0.55; }
+  50% { transform: translate3d(-10px, -62px, 0) rotate(-12deg); opacity: 0.45; }
+  75% { transform: translate3d(20px, -92px, 0) rotate(22deg); opacity: 0.35; }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0.25; }
+}
+
+@keyframes csLeafDrift2 {
+  0% { transform: translate3d(0, 0, 0) rotate(-15deg); opacity: 0.2; }
+  33% { transform: translate3d(-26px, 24px, 0) rotate(14deg); opacity: 0.5; }
+  66% { transform: translate3d(18px, -22px, 0) rotate(-25deg); opacity: 0.38; }
+  100% { transform: translate3d(0, 0, 0) rotate(-15deg); opacity: 0.2; }
+}
+
+.cs-floating-leaves {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cs-leaf {
+  position: absolute;
+  color: rgba(52, 211, 153, 0.45);
+  will-change: transform, opacity;
+}
+
+.cs-leaf-1 { top: 18%; left: 6%; animation: csLeafDrift1 11s ease-in-out infinite; }
+.cs-leaf-2 { top: 68%; left: 12%; color: rgba(34, 211, 238, 0.35); animation: csLeafDrift2 13s ease-in-out infinite; }
+.cs-leaf-3 { top: 15%; right: 8%; animation: csLeafDrift2 12s ease-in-out infinite 1.2s; }
+.cs-leaf-4 { top: 72%; right: 10%; color: rgba(16, 185, 129, 0.4); animation: csLeafDrift1 14s ease-in-out infinite 0.7s; }
+.cs-leaf-5 { top: 44%; left: 46%; color: rgba(52, 211, 153, 0.26); animation: csLeafDrift1 16s ease-in-out infinite 2s; }
+
+/* Gentle Vertical Float for UI Cards & Chips */
+@keyframes csFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-9px); }
+}
+
+.anim-float { animation: csFloat 5.2s ease-in-out infinite; }
+.anim-float-delay { animation: csFloat 6s ease-in-out infinite 1.4s; }
+.anim-float-slow { animation: csFloat 7.2s ease-in-out infinite 0.6s; }
+
+/* Rotating Globe & Orbit Rings */
+@keyframes csSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes csSpinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.anim-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: csSpin 26s linear infinite;
+}
+
+.anim-orbit-reverse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: csSpinReverse 32s linear infinite;
+}
+
+.anim-globe-meridian {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: csSpin 44s linear infinite;
+}
+
+/* Green Energy Flow Lines */
+@keyframes csEnergyFlow {
+  from { stroke-dashoffset: 64; }
+  to { stroke-dashoffset: 0; }
+}
+
+.anim-energy-line {
+  stroke-dasharray: 8 8;
+  animation: csEnergyFlow 2.1s linear infinite;
+}
+
+.anim-energy-line-slow {
+  stroke-dasharray: 10 10;
+  animation: csEnergyFlow 3.4s linear infinite;
+}
+
+/* Server LED & Node Pulse */
+@keyframes csPulseGlow {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.22); }
+}
+
+.anim-pulse-led {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: csPulseGlow 2.2s ease-in-out infinite;
+}
+
+.anim-pulse-led-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: csPulseGlow 2.6s ease-in-out infinite 0.8s;
+}
+
+/* Live Indicator Dot */
+@keyframes csRadar {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+  70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+
+.cs-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34D399;
+  display: inline-block;
+  animation: csRadar 2s infinite;
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.reveal-left { transform: translateX(-28px); }
+.reveal.reveal-right { transform: translateX(28px); }
+.reveal.reveal-scale { transform: scale(0.94); }
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+.reveal-delay-4 { transition-delay: 0.32s; }
+.reveal-delay-5 { transition-delay: 0.40s; }
+
+/* Animated Success Checkmark SVG */
+@keyframes csCircleDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes csCheckDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes csSuccessPop {
+  0% { transform: scale(0.6); opacity: 0; }
+  65% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.cs-checkmark-wrap {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 20px;
+  animation: csSuccessPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cs-checkmark-svg {
+  width: 96px;
+  height: 96px;
+  display: block;
+}
+
+.cs-checkmark-circle {
+  stroke: #10B981;
+  stroke-width: 3.5;
+  stroke-miterlimit: 10;
+  fill: rgba(16, 185, 129, 0.1);
+  stroke-dasharray: 226;
+  stroke-dashoffset: 226;
+}
+
+.cs-checkmark-tick {
+  stroke: #059669;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke-dasharray: 56;
+  stroke-dashoffset: 56;
+}
+
+.show .cs-checkmark-circle {
+  animation: csCircleDraw 0.65s cubic-bezier(0.65, 0, 0.45, 1) 0.1s forwards;
+}
+
+.show .cs-checkmark-tick {
+  animation: csCheckDraw 0.45s cubic-bezier(0.65, 0, 0.45, 1) 0.62s forwards;
+}
+
+/* Modal Pop */
+@keyframes csModalBounce {
+  0% { transform: translateY(20px) scale(0.92); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.modal.show .cs-modal-animated {
+  animation: csModalBounce 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Confetti / Eco Sparkles for Login Success */
+@keyframes csSparkle {
+  0% { transform: translate(0, 0) scale(0); opacity: 0; }
+  30% { opacity: 1; transform: translate(var(--tx), var(--ty)) scale(1.1); }
+  100% { opacity: 0; transform: translate(calc(var(--tx) * 1.45), calc(var(--ty) * 1.45)) scale(0.3); }
+}
+
+.cs-sparkle-burst {
+  position: relative;
+}
+
+.cs-sparkle-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.show .cs-sparkle-dot {
+  animation: csSparkle 0.9s ease-out 0.45s forwards;
+}
+
+/* Toast Animations */
+@keyframes csToastIn {
+  from { opacity: 0; transform: translateX(36px) scale(0.95); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes csToastOut {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(36px); }
+}
+
+/* Subtle Loading Shimmer */
+@keyframes csShimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.cs-skeleton {
+  background: linear-gradient(90deg, #E2E8F0 25%, #F1F5F9 50%, #E2E8F0 75%);
+  background-size: 800px 100%;
+  animation: csShimmer 1.4s infinite linear;
+  border-radius: 8px;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,18 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Logs & temp
+*.log
+*.tmp
+
+# Node / Build (for future additions)
+node_modules/
+
+# Backend secrets (for future Spring Boot integration)
+*.env
+.env.*
+application-local.properties
